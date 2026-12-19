@@ -11,15 +11,21 @@
 
 ## Key Findings
 
-| Finding | Metric | Business Implication |
-|---------|--------|----------------------|
-| Defect rate concentration | Top category: **[X]%** defect rate vs **[Y]%** average | Targeted quality intervention on top category alone could cut overall defects by ~30% |
-| Supplier lead time spread | Longest supplier: **[A] days** vs shortest: **[B] days** | Lead time variance creates unpredictable inventory buffers — erodes working capital |
-| Shipping cost skew | Mean **$[C]** vs median **$[D]** — right-skewed distribution | High-cost outlier shipments are inflating the average; isolating these reveals a prioritised cost reduction target |
-| Revenue concentration | Top category drives **[E]%** of revenue | Asymmetric revenue dependence — supply disruptions here have outsized P&L impact |
-| Supplier composite ranking | Score spread of **[F]** points between best and worst supplier | Supplier renegotiation / rationalization opportunity |
+**No findings are published here yet, and that is deliberate.**
 
-*Note: Replace bracketed values after running the analysis on the dataset.*
+This repo contains the analysis code, not results. The Kaggle dataset it runs on is not redistributed here, so I cannot publish numbers without you running it yourself and getting them from your own copy of the data. An earlier version of this README carried a findings table with bracketed placeholders like "[X]% defect rate" and a claim that intervention "could cut overall defects by ~30%". Those were template values that were never filled in, and the 30% was not measured. They are removed rather than guessed at.
+
+What the script computes when you run it:
+
+| Analysis | Output |
+|---|---|
+| Defect rate by product category | Rate per category against the overall average |
+| Supplier lead time spread | Longest and shortest supplier, and the variance between them |
+| Shipping cost distribution | Mean against median, to expose right-skew from outlier shipments |
+| Revenue concentration | Share of revenue by product category |
+| Supplier composite scorecard | Weighted ranking across defect rate, lead time and cost |
+
+Download the dataset (link below), drop it in this folder, run the script, and the real figures print to the console and save to `output/`.
 
 ---
 
