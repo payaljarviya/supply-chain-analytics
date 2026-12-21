@@ -15,15 +15,18 @@ python supply_chain_analysis.py
 
 ## Findings
 
-Every number below is printed by the script. Run it and you get these.
+Every number below is either printed by the script or computed directly from the committed CSV. Run it and you get these.
 
 ### Quality
 
 | | |
 |---|---|
-| Average defect rate | **2.28%** |
+| Average defect rate, all 100 SKUs | **2.28%** |
 | Highest category | haircare, **2.48%** |
+| Middle | skincare, **2.33%** |
 | Lowest category | cosmetics, **1.92%** |
+
+Two averages are easy to confuse here. The SKU-level mean across all 100 rows is 2.28%. The script's chart prints 2.25%, which is the unweighted mean of the three category averages. They differ because the categories have different numbers of SKUs. Both are correct, they answer different questions, and quoting one as the other is the kind of small slip that is hard to spot later.
 
 The honest read is that **defect rates are not concentrated anywhere**. The spread between worst and best category is 0.56 percentage points. An earlier version of this README claimed defects were concentrated in one or two categories and that targeting them could cut company-wide defects by about 30%. Neither survives contact with the data. Nothing here supports a category-targeted quality programme.
 
