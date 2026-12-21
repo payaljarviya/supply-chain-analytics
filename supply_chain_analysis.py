@@ -123,9 +123,9 @@ def chart_defect_by_category(df):
 
     fig, ax = plt.subplots(figsize=(10, 5))
     colors = [RED if v > avg * 1.2 else BLUE if v > avg else LIGHT for v in grp.values]
-    bars = ax.bar(grp.index, grp.values * 100, color=colors, edgecolor='white', linewidth=0.5)
+    bars = ax.bar(grp.index, grp.values, color=colors, edgecolor='white', linewidth=0.5)
 
-    ax.axhline(avg * 100, color=ORANGE, linestyle='--', linewidth=1.5, label=f'Average: {avg*100:.1f}%')
+    ax.axhline(avg, color=ORANGE, linestyle='--', linewidth=1.5, label=f'Average: {avg:.2f}%')
     ax.set_ylabel('Defect Rate (%)', color=GRAY)
     ax.set_xlabel('')
     ax.set_title('Defect Rate by Product Category')
@@ -133,21 +133,21 @@ def chart_defect_by_category(df):
 
     for bar, val in zip(bars, grp.values):
         ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.2,
-                f'{val*100:.1f}%', ha='center', va='bottom', fontsize=9, color=NAVY, fontweight='bold')
+                f'{val:.2f}%', ha='center', va='bottom', fontsize=9, color=NAVY, fontweight='bold')
 
     # Add insight annotation
     worst = grp.index[0]
     ax.annotate(
-        f'Highest defect: {worst}\n({grp.iloc[0]*100:.1f}%)',
-        xy=(0, grp.iloc[0]*100), xytext=(len(grp)-1.5, grp.iloc[0]*100*0.85),
+        f'Highest defect: {worst}\n({grp.iloc[0]:.2f}%)',
+        xy=(0, grp.iloc[0]), xytext=(len(grp)-1.5, grp.iloc[0]*0.85),
         arrowprops=dict(arrowstyle='->', color=RED),
         fontsize=9, color=RED, fontweight='bold'
     )
 
     save(fig, '1_defect_rate_by_category.png')
 
-    print(f"  Key finding: '{worst}' has the highest defect rate at {grp.iloc[0]*100:.1f}%")
-    print(f"  Average defect rate: {avg*100:.1f}%")
+    print(f"  Key finding: '{worst}' has the highest defect rate at {grp.iloc[0]:.2f}%")
+    print(f"  Average defect rate: {avg:.2f}%")
 
 
 # ─── ANALYSIS 2: Lead Time by Supplier ────────────────────────────────────────
@@ -156,7 +156,11 @@ def chart_lead_time_by_supplier(df):
     print("\n[2] Lead Time by Supplier")
 
     sup_col  = next((c for c in df.columns if 'supplier' in c), None)
-    lead_col = next((c for c in df.columns if 'lead' in c), None)
+    # This dataset carries THREE 'lead' columns: lead_times (order lead time),
+    # lead_time (supplier production lead time) and manufacturing_lead_time.
+    # They are effectively uncorrelated, so pick one deliberately and say which.
+    lead_col = ('lead_times' if 'lead_times' in df.columns
+                else next((c for c in df.columns if 'lead' in c), None))
 
     if not sup_col or not lead_col:
         print(f"  Columns: {list(df.columns)}")
@@ -183,7 +187,8 @@ def chart_lead_time_by_supplier(df):
     ax.legend(handles=[red_patch, orange_patch, green_patch], fontsize=8, loc='lower right')
 
     save(fig, '2_lead_time_by_supplier.png')
-    print(f"  Key finding: '{grp.index[0]}' has the longest avg lead time at {grp.iloc[0]:.1f} days")
+    print(f"  Using column: {lead_col}")
+    print(f"  Key finding: '{grp.index[0]}' has the longest avg {lead_col} at {grp.iloc[0]:.1f} days")
     print(f"  Average across all suppliers: {avg:.1f} days")
 
 
@@ -243,7 +248,10 @@ def chart_revenue_by_category(df):
 
     cat_col = next((c for c in df.columns if 'product' in c and 'type' in c), None) or \
               next((c for c in df.columns if 'product' in c), None)
-    rev_col = next((c for c in df.columns if 'revenue' in c or 'sales' in c or 'price' in c), None)
+    # Match 'revenue' first: a plain 'price' column would otherwise win on column order
+    rev_col = (next((c for c in df.columns if 'revenue' in c), None)
+               or next((c for c in df.columns if 'sales' in c), None)
+               or next((c for c in df.columns if 'price' in c), None))
 
     if not cat_col or not rev_col:
         print(f"  Columns: {list(df.columns)}")
